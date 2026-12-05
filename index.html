@@ -100,6 +100,7 @@
 
   .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
   table { width: 100%; border-collapse: collapse; min-width: 1050px; }
+  thead th.nowrap { white-space: nowrap; }
   thead th {
     background: var(--panel-2);
     color: var(--gold);
@@ -278,7 +279,7 @@
           <th>Цена</th>
           <th>Характеристики</th>
           <th>Способности</th>
-          <th>Улучшается в</th>
+          <th class="nowrap">Улучшается в</th>
         </tr>
       </thead>
       <tbody id="rows"></tbody>
@@ -379,7 +380,7 @@ function statsHtml(list) {
 function row(r) {
   const [tLabel, tClass] = TYPE[r.type];
   const routes = r.routes.map((rt, i) =>
-    `<div class="route">${i ? '<span class="or">или</span>' : ""}${rt.map(comp).join('<span class="plus">+</span>')}${scrollChip(r.scroll)}</div>`
+    `<div class="route">${i ? '<span class="or">или</span>' : ""}${rt.map(c => comp(c)).join('<span class="plus">+</span>')}${scrollChip(r.scroll)}</div>`
   ).join("");
   const n = r.pool?.length || 0;
   const pool = n
