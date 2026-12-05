@@ -85,7 +85,17 @@
     padding: 9px 12px;
     font-size: 15px;
   }
-  .controls input:focus { outline: 2px solid var(--violet); outline-offset: 0; }
+  .controls input:focus, .hero-pick select:focus { outline: 2px solid var(--violet); outline-offset: 0; }
+  .hero-pick { display: flex; align-items: center; gap: 8px; flex: 0 1 240px; }
+  .hero-pick img { width: 46px; height: 26px; object-fit: cover; border-radius: 4px; border: 1px solid #000; box-shadow: 0 0 0 1px var(--line); }
+  .hero-pick img[hidden] { display: none; }
+  .hero-pick select {
+    flex: 1; min-width: 0;
+    background: var(--panel); border: 1px solid var(--line); color: var(--text);
+    border-radius: 8px; padding: 9px 10px; font-size: 15px; cursor: pointer;
+  }
+  .hero-pick select.active { border-color: var(--gold); color: var(--gold); }
+  .hero-pick option { background: var(--panel); color: var(--text); }
   .chip {
     background: var(--panel);
     border: 1px solid var(--line);
@@ -169,6 +179,8 @@
   #tip .hero { display: flex; align-items: center; gap: 7px; font-size: 12.5px; white-space: nowrap; }
   #tip .hero img { width: 38px; height: 21px; object-fit: cover; border-radius: 3px; border: 1px solid #000; }
   #tip p { margin: 0; font-size: 12.5px; color: var(--muted); max-width: 300px; }
+  #tip h5 { margin: 10px 0 6px; font-size: 12px; color: #c9a3ee; font-weight: 600; }
+  #tip .hero.sel { color: var(--gold); font-weight: 700; }
 
   .recipe { display: flex; flex-direction: column; gap: 8px; min-width: 250px; }
   .route { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
@@ -263,6 +275,10 @@
 
   <div class="controls">
     <input id="q" type="search" placeholder="Поиск: название, компонент, эффект…" aria-label="Поиск">
+    <label class="hero-pick">
+      <img id="hero-img" alt="" hidden>
+      <select id="hero" aria-label="Реликвии героя"><option value="">Все герои</option></select>
+    </label>
     <button class="chip" data-f="all" aria-pressed="true">Все</button>
     <button class="chip" data-f="final" aria-pressed="false">Финальные</button>
     <button class="chip" data-f="part" aria-pressed="false">Промежуточные</button>
@@ -288,7 +304,7 @@
 </main>
 
 <footer>
-  <p>Нажмите на иконку компонента, чтобы найти все реликвии, в которые он входит. Наведите на «в пуле N героев», чтобы увидеть список героев, если он известен. Иконки предметов и героев загружаются с официального CDN Valve (<code>cdn.cloudflare.steamstatic.com/apps/dota2</code>).</p>
+  <p>Нажмите на иконку компонента, чтобы найти все реликвии, в которые он входит. Наведите на «в пуле N героев», чтобы увидеть список героев, если он известен. Выберите героя в списке рядом с поиском, чтобы оставить только его реликвии. Промежуточная реликвия считается доступной и героям, у которых в пуле есть её улучшение. Иконки предметов и героев загружаются с официального CDN Valve (<code>cdn.cloudflare.steamstatic.com/apps/dota2</code>).</p>
   <p>Источники: <a href="https://escorenews.com/ru/dota-2/article/83185-vse-relikvii-sobytiya-balagan-bezumiya-the-midway-madness-retsepty-sekretnyh-predmetov-v-novom-pve-rejime-v-dota-2">Escorenews</a>,
   <a href="https://midwaymadness.org/antiques">midwaymadness.org/antiques</a> (патч 7.42a),
   <a href="https://teamsmurf.com/midway-of-madness-antiques/">teamsmurf.com</a>,
@@ -382,7 +398,7 @@ function row(r) {
   const routes = r.routes.map((rt, i) =>
     `<div class="route">${i ? '<span class="or">или</span>' : ""}${rt.map(c => comp(c)).join('<span class="plus">+</span>')}${scrollChip(r.scroll)}</div>`
   ).join("");
-  const n = r.pool?.length || 0;
+  const n = r.access.length;
   const pool = n
     ? `<button type="button" class="pool" data-relic="${r.id}" aria-haspopup="true">
          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="7" cy="6" r="3"/><circle cx="14" cy="7" r="2.4"/><path d="M1.5 17c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5z"/><path d="M13 17c0-2-.6-3.6-1.6-4.6.8-.5 1.7-.8 2.6-.8 2.6 0 4.5 1.9 4.5 5.4z"/></svg>
@@ -424,15 +440,50 @@ const buildHaystack = r => [
 const $q = document.getElementById("q");
 const $rows = document.getElementById("rows");
 const $count = document.getElementById("count");
+const $hero = document.getElementById("hero");
+const $heroImg = document.getElementById("hero-img");
 let filter = "all";
+
+// Heroes who can get a relic: its own pool plus, for an intermediate, the pool of the relic it upgrades into
+// (e.g. Vambrace is listed only for 2 heroes, but all 19 Treads of Ermacor heroes build it on the way)
+function computeAccess() {
+  const byId = Object.fromEntries(RELICS.map(r => [r.id, r]));
+  for (const r of RELICS) {
+    const own = r.pool || [];
+    const parent = r.into && byId[r.into];
+    r.via = parent ? (parent.pool || []).filter(h => !own.includes(h)) : [];
+    r.access = [...own, ...r.via];
+  }
+}
+
+function fillHeroes() {
+  const used = new Set(RELICS.flatMap(r => r.access));
+  const opts = [...used].sort((a, b) => HEROES[a].localeCompare(HEROES[b]))
+    .map(h => `<option value="${h}">${esc(HEROES[h])}</option>`).join("");
+  $hero.insertAdjacentHTML("beforeend", opts);
+  const fromUrl = new URLSearchParams(location.search).get("hero");
+  if (fromUrl && used.has(fromUrl)) $hero.value = fromUrl;
+}
 
 function render() {
   if (typeof hideTip === "function") hideTip();
   const q = $q.value.trim().toLowerCase();
-  const list = RELICS.filter(r => (filter === "all" || r.type === filter) && (!q || r.hay.includes(q)));
+  const hero = $hero.value;
+  $hero.classList.toggle("active", !!hero);
+  $heroImg.hidden = !hero;
+  if (hero) $heroImg.src = `${HERO_CDN}/${hero}.png`;
+  const list = RELICS.filter(r =>
+    (filter === "all" || r.type === filter) && (!hero || r.access.includes(hero)) && (!q || r.hay.includes(q)));
   $rows.innerHTML = list.length ? list.map(row).join("") : '<tr><td colspan="6" class="empty">Ничего не найдено</td></tr>';
   $count.textContent = `Показано: ${list.length} из ${RELICS.length}`;
 }
+
+$hero.addEventListener("change", () => {
+  const url = new URL(location.href);
+  if ($hero.value) url.searchParams.set("hero", $hero.value); else url.searchParams.delete("hero");
+  history.replaceState(null, "", url);
+  render();
+});
 
 document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
   filter = b.dataset.f;
@@ -456,14 +507,23 @@ let tipFor = null;
 
 const TIP_TWO_COLUMNS_FROM = 10; // heroes count at which the tooltip switches to two columns
 
-function tipHtml(relic) {
-  const list = relic.pool;
-  const title = `<h4>${esc(nameOf(relic))}: ${list.length} ${plural(list.length, "герой", "героя", "героев")}</h4>`;
+function heroGrid(list) {
   // Long lists go into two columns, filled top to bottom
   const two = list.length >= TIP_TWO_COLUMNS_FROM;
   const style = two ? ` style="grid-template-rows: repeat(${Math.ceil(list.length / 2)}, auto)"` : "";
-  return title + `<div class="heroes${two ? " two" : ""}"${style}>${list.map(h =>
-    `<div class="hero"><img src="${HERO_CDN}/${h}.png" alt="" loading="lazy">${esc(HEROES[h])}</div>`).join("")}</div>`;
+  return `<div class="heroes${two ? " two" : ""}"${style}>${list.map(h =>
+    `<div class="hero${h === $hero.value ? " sel" : ""}"><img src="${HERO_CDN}/${h}.png" alt="" loading="lazy">${esc(HEROES[h])}</div>`).join("")}</div>`;
+}
+
+function tipHtml(relic) {
+  const n = relic.access.length;
+  const title = `<h4>${esc(nameOf(relic))}: ${n} ${plural(n, "герой", "героя", "героев")}</h4>`;
+  if (!relic.via.length) return title + heroGrid(relic.access);
+  // Split: heroes who have the relic in their own pool vs. those who get it on the way to the upgrade
+  const own = relic.pool || [];
+  return title
+    + (own.length ? `<h5>В собственном пуле</h5>${heroGrid(own)}` : "")
+    + `<h5>Через ${esc(itemName(relic.into))}</h5>${heroGrid(relic.via)}`;
 }
 
 function showTip(btn) {
@@ -513,6 +573,8 @@ fetch("data.json")
     HEROES = data.heroes;
     RELICS = data.relics;
     RELICS.forEach(r => { r.hay = buildHaystack(r); });
+    computeAccess();
+    fillHeroes();
     render();
   })
   .catch(err => {
