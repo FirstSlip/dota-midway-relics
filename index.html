@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dota Midway Relics — реликвии «Балагана Безумия»</title>
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#120b16">
+<style>
+  :root {
+    --bg: #120b16;
+    --panel: #1d1222;
+    --panel-2: #26182d;
+    --line: #3a2644;
+    --text: #e9e1ec;
+    --muted: #a594ad;
+    --gold: #e8b64c;
+    --red: #d9434f;
+    --violet: #a26bd6;
+    --green: #5fc48a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 500px at 50% -200px, #3b1530 0%, transparent 70%),
+      var(--bg);
+    color: var(--text);
+    font: 15px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  header {
+    text-align: center;
+    padding: 40px 20px 24px;
+    border-bottom: 1px solid var(--line);
+    background: repeating-linear-gradient(90deg, rgba(217,67,79,.07) 0 40px, transparent 40px 80px);
+  }
+  .logo { display: block; margin: 0 auto 12px; filter: drop-shadow(0 6px 18px rgba(232,182,76,.25)); }
+  h1 {
+    margin: 0;
+    font-size: clamp(26px, 4vw, 40px);
+    letter-spacing: .02em;
+    color: var(--gold);
+    text-shadow: 0 2px 18px rgba(232,182,76,.35);
+  }
+  header p { margin: 8px auto 0; max-width: 820px; color: var(--muted); }
+  main { max-width: 1400px; margin: 0 auto; padding: 24px 20px 60px; }
+
+  .intro {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .intro div {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .intro b { color: var(--text); }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--bg);
+    padding: 10px 0;
+  }
+  .controls input {
+    flex: 1 1 260px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 15px;
+  }
+  .controls input:focus { outline: 2px solid var(--violet); outline-offset: 0; }
+  .chip {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 7px 14px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .chip[aria-pressed="true"] { background: var(--violet); border-color: var(--violet); color: #fff; }
+  .count { color: var(--muted); font-size: 14px; margin-left: auto; }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; min-width: 1050px; }
+  thead th {
+    background: var(--panel-2);
+    color: var(--gold);
+    text-align: left;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  tbody tr { background: var(--panel); }
+  tbody tr:nth-child(even) { background: #1a1020; }
+  tbody tr:hover { background: #2a1a31; }
+  td { padding: 14px 12px; vertical-align: top; border-bottom: 1px solid var(--line); }
+
+  .item { display: flex; gap: 12px; align-items: flex-start; min-width: 230px; }
+  .item img {
+    width: 88px; height: 64px; object-fit: cover;
+    border-radius: 6px; border: 1px solid #000;
+    box-shadow: 0 0 0 1px var(--line), 0 4px 14px rgba(0,0,0,.5);
+    flex: none;
+  }
+  .item .name { font-weight: 700; font-size: 16px; }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-top: 4px;
+    font-weight: 600;
+    letter-spacing: .03em;
+  }
+  .b-final { background: rgba(232,182,76,.15); color: var(--gold); border: 1px solid rgba(232,182,76,.4); }
+  .b-part  { background: rgba(162,107,214,.15); color: #c9a3ee; border: 1px solid rgba(162,107,214,.45); }
+  .b-hidden{ background: rgba(217,67,79,.15); color: #f08a92; border: 1px solid rgba(217,67,79,.45); }
+  .meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  .pool {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin-top: 6px; padding: 2px 9px 2px 7px;
+    font: inherit; font-size: 12px; color: #c9a3ee;
+    background: rgba(162,107,214,.1);
+    border: 1px dashed rgba(162,107,214,.55);
+    border-radius: 999px;
+    cursor: help;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .pool svg { width: 14px; height: 14px; fill: currentColor; flex: none; }
+  .pool::after { content: "▾"; font-size: 10px; opacity: .8; }
+  .pool:hover, .pool:focus-visible, .pool.open {
+    background: rgba(162,107,214,.25); border-style: solid; border-color: var(--violet); color: #fff; outline: none;
+  }
+
+  #tip {
+    position: fixed; z-index: 50; display: none;
+    width: max-content; max-width: min(460px, calc(100vw - 16px));
+    background: #22152a; border: 1px solid var(--violet); border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.6);
+    padding: 10px 12px 12px;
+  }
+  #tip.show { display: block; }
+  #tip h4 { margin: 0 0 8px; font-size: 13px; color: var(--gold); font-weight: 600; }
+  #tip .heroes { display: grid; grid-template-columns: max-content; gap: 6px 16px; }
+  #tip .heroes.two { grid-template-columns: repeat(2, max-content); grid-auto-flow: column; }
+  #tip .hero { display: flex; align-items: center; gap: 7px; font-size: 12.5px; white-space: nowrap; }
+  #tip .hero img { width: 38px; height: 21px; object-fit: cover; border-radius: 3px; border: 1px solid #000; }
+  #tip p { margin: 0; font-size: 12.5px; color: var(--muted); max-width: 300px; }
+
+  .recipe { display: flex; flex-direction: column; gap: 8px; min-width: 250px; }
+  .route { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+  .route + .route { padding-top: 8px; border-top: 1px dashed var(--line); }
+  .route .or { font-size: 12px; color: var(--muted); width: 100%; }
+  .comp {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    width: 62px;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+  }
+  .comp img {
+    width: 50px; height: 36px; object-fit: cover;
+    border-radius: 4px; border: 1px solid #000;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  .comp:hover img, .comp:focus-visible img { box-shadow: 0 0 0 2px var(--gold); }
+  .comp span { font-size: 10.5px; line-height: 1.2; text-align: center; color: var(--muted); margin-top: 3px; }
+  .comp .qty {
+    position: absolute; top: -6px; right: 2px;
+    background: var(--red); color: #fff; font-size: 10px; font-weight: 700;
+    border-radius: 999px; padding: 0 5px; margin: 0;
+  }
+  .comp em { font-style: normal; font-size: 10.5px; color: var(--gold); opacity: .85; line-height: 1.2; }
+  .gold .listed { margin-top: 2px; }
+  .tag { font-size: 11px; padding: 0 6px; border-radius: 4px; white-space: nowrap; }
+  .tag.cd { background: rgba(111,216,208,.12); color: #8fe3dc; }
+  .tag.mana { background: rgba(79,143,247,.15); color: #8db6ff; }
+  ul.notes { margin: 6px 0 0; padding-left: 16px; font-size: 12.5px; color: var(--muted); }
+  ul.notes li { margin: 2px 0; }
+  .plus { color: var(--muted); font-weight: 700; padding: 0 1px 16px; }
+  .scroll img { filter: saturate(1.2); }
+  .scroll span { color: var(--gold); }
+
+  .gold { color: var(--gold); font-weight: 700; white-space: nowrap; }
+  .gold small { display: block; color: var(--muted); font-weight: 400; font-size: 11px; }
+
+  ul.stats { margin: 0; padding-left: 16px; font-size: 13.5px; min-width: 180px; }
+  ul.stats + ul.stats { margin-top: 10px; }
+  ul.stats li { margin: 1px 0; color: #cfc4d4; }
+  ul.stats li::marker { color: var(--c, var(--muted)); }
+  ul.stats .sv { color: var(--c, var(--text)); font-weight: 700; }
+  .s-str   { --c: #ec4d3c; }  /* сила */
+  .s-agi   { --c: #3fd14a; }  /* ловкость */
+  .s-int   { --c: #2fb5f5; }  /* интеллект */
+  .s-all   { --c: #c58cf5; }  /* все атрибуты */
+  .s-hp    { --c: #6fd35a; }
+  .s-regen { --c: #9be37f; }
+  .s-mana  { --c: #4f8ff7; }
+  .s-mreg  { --c: #7fb2ff; }
+  .s-dmg   { --c: #f2a646; }
+  .s-atk   { --c: #f5cd6b; }
+  .s-def   { --c: #b9c3cc; }
+  .s-magic { --c: #a98cf7; }
+  .s-ms    { --c: #e9de7a; }
+  .s-life  { --c: #e7606b; }
+  .s-cd    { --c: #6fd8d0; }
+  .abil { font-size: 13.5px; min-width: 260px; max-width: 420px; }
+  .abil p { margin: 0 0 6px; }
+  .abil b { color: #f0c96f; }
+  .abil .pass { color: #9fd3b6; }
+  .upg { min-width: 120px; }
+  .upg .comp { width: 80px; }
+
+  .empty { text-align: center; color: var(--muted); padding: 40px; }
+  footer { max-width: 1400px; margin: 0 auto; padding: 0 20px 40px; color: var(--muted); font-size: 13px; }
+  footer a { color: #c9a3ee; }
+  .note { color: var(--muted); font-style: italic; font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <img class="logo" src="icons/logo.svg" alt="" width="84" height="84">
+  <h1>Реликвии «Балагана Безумия»</h1>
+  <p>The Midway of Madness: секретные предметы (Antiques) PvE-режима Dota 2, их рецепты, характеристики и способности.</p>
+</header>
+
+<main>
+  <section class="intro">
+    <div><b>Как это работает.</b> Реликвии — предметы, которые есть только в режиме. Нужно собрать все компоненты из одной строки рецепта и оплатить свиток (если он есть). Рецепт должен выпасть в магазине забега: магазин предлагает 3 предмета, реролл с каждым разом дороже.</div>
+    <div><b>Пулы героев.</b> У каждого героя свой набор реликвий. Spell Prism есть у всех 29 героев. Grove Bow и Imp Claw не входят ни в один пул.</div>
+    <div><b>Промежуточные реликвии</b> сами по себе полезны и улучшаются в финальные. Например, Vambrace + Power Treads дают Treads of Ermacor. «×2» означает две копии предмета.</div>
+    <div><b>Достижение «Собрать все реликвии»</b> засчитывает 21 финальный предмет. Trident, Grove Bow и Imp Claw не считаются. Цены указаны без скидок забега.</div>
+  </section>
+
+  <div class="controls">
+    <input id="q" type="search" placeholder="Поиск: название, компонент, эффект…" aria-label="Поиск">
+    <button class="chip" data-f="all" aria-pressed="true">Все</button>
+    <button class="chip" data-f="final" aria-pressed="false">Финальные</button>
+    <button class="chip" data-f="part" aria-pressed="false">Промежуточные</button>
+    <button class="chip" data-f="hidden" aria-pressed="false">Вне пулов</button>
+    <span class="count" id="count"></span>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Реликвия</th>
+          <th>Рецепт</th>
+          <th>Цена</th>
+          <th>Характеристики</th>
+          <th>Способности</th>
+          <th>Улучшается в</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</main>
+
+<footer>
+  <p>Нажмите на иконку компонента, чтобы найти все реликвии, в которые он входит. Наведите на «в пуле N героев», чтобы увидеть список героев, если он известен. Иконки предметов и героев загружаются с официального CDN Valve (<code>cdn.cloudflare.steamstatic.com/apps/dota2</code>).</p>
+  <p>Источники: <a href="https://escorenews.com/ru/dota-2/article/83185-vse-relikvii-sobytiya-balagan-bezumiya-the-midway-madness-retsepty-sekretnyh-predmetov-v-novom-pve-rejime-v-dota-2">Escorenews</a>,
+  <a href="https://midwaymadness.org/antiques">midwaymadness.org/antiques</a> (патч 7.42a),
+  <a href="https://teamsmurf.com/midway-of-madness-antiques/">teamsmurf.com</a>,
+  <a href="https://www.dota2.com/datafeed/itemlist?language=russian">Dota 2 datafeed</a>. Это фанатская сводка, в игре значения могут отличаться.</p>
+</footer>
+
+<div id="tip" role="tooltip"></div>
+
+<script>
+// All data lives in data.json: items (id -> name, cost), heroes (id -> name), relics
+let ITEMS = {}, HEROES = {}, RELICS = [];
+const HERO_CDN = "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes";
+const itemName = id => ITEMS[id]?.name || id;
+
+const plural = (n, one, few, many) =>
+  n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? few : many;
+
+const TYPE = {
+  final:  ["Финальная","b-final"],
+  part:   ["Промежуточная","b-part"],
+  hidden: ["Вне пулов","b-hidden"],
+};
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => n.toLocaleString("ru-RU");
+const nameOf = r => r.name || itemName(r.id);
+// Icons are loaded from the official Valve CDN
+const CDN = "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items";
+const img = id => `${CDN}/${id}.png`;
+
+function comp(raw, withCost = true) {
+  const two = raw.startsWith("x2:");
+  const id = two ? raw.slice(3) : raw;
+  const label = itemName(id);
+  const cost = ITEMS[id]?.cost;
+  const price = withCost && cost != null ? `<em>${fmt(cost)}</em>` : "";
+  return `<button class="comp" type="button" data-search="${esc(label.replace(/ \(.*\)$/, ""))}" title="${esc(label)}">
+    ${two ? '<span class="qty">×2</span>' : ""}
+    <img src="${img(id)}" alt="${esc(label)}" loading="lazy"><span>${esc(label)}</span>${price}</button>`;
+}
+
+function scrollChip(gold) {
+  if (gold === 0) return "";
+  const label = gold == null ? "Свиток (?)" : `Свиток ${fmt(gold)}`;
+  return `<span class="plus">+</span><span class="comp scroll" title="Рецепт"><img src="${img("recipe")}" alt="Рецепт" loading="lazy"><span>${label}</span></span>`;
+}
+
+// Stat color by keyword, Dota-style (order matters: more specific first)
+const STAT_COLORS = [
+  [/восстановлению здоровья/, "s-regen"],
+  [/восстановлению маны|восстановления маны/, "s-mreg"],
+  [/вампиризм/i, "s-life"],
+  [/всем атрибутам|выбранному|атрибут/, "s-all"],
+  [/к силе/, "s-str"],
+  [/ловкости/, "s-agi"],
+  [/интеллекту/, "s-int"],
+  [/здоровью/, "s-hp"],
+  [/мане|затратам маны/, "s-mana"],
+  [/сопротивлению магии|усилению способностей|применения|радиусу/, "s-magic"],
+  [/урону/, "s-dmg"],
+  [/скорости атаки|дальности атаки/, "s-atk"],
+  [/броне|уклонению|сопротивлению/, "s-def"],
+  [/скорости передвижения/, "s-ms"],
+  [/перезарядке|длительности/, "s-cd"],
+];
+function statLi(s) {
+  const cls = statClass(s);
+  const m = s.match(/^([+−-]?[\d.,]+%?)\s+(.*)$/);
+  return m
+    ? `<li class="${cls}"><span class="sv">${esc(m[1])}</span> ${esc(m[2])}</li>`
+    : `<li class="${cls}">${esc(s)}</li>`;
+}
+
+// Attributes first (str, agi, int, all), then a gap, then damage, then the rest in source order
+const statClass = s => (STAT_COLORS.find(([re]) => re.test(s)) || [, ""])[1];
+const ATTR_ORDER = ["s-str", "s-agi", "s-int", "s-all"];
+function statsHtml(list) {
+  const rank = s => {
+    const c = statClass(s);
+    const a = ATTR_ORDER.indexOf(c);
+    return a >= 0 ? a : c === "s-dmg" ? 10 : 11;
+  };
+  const sorted = list.map((s, i) => ({ s, i, r: rank(s) })).sort((a, b) => a.r - b.r || a.i - b.i);
+  const attrs = sorted.filter(x => x.r < 10).map(x => statLi(x.s)).join("");
+  const rest = sorted.filter(x => x.r >= 10).map(x => statLi(x.s)).join("");
+  return [attrs, rest].filter(Boolean).map(h => `<ul class="stats">${h}</ul>`).join("");
+}
+
+function row(r) {
+  const [tLabel, tClass] = TYPE[r.type];
+  const routes = r.routes.map((rt, i) =>
+    `<div class="route">${i ? '<span class="or">или</span>' : ""}${rt.map(comp).join('<span class="plus">+</span>')}${scrollChip(r.scroll)}</div>`
+  ).join("");
+  const n = r.pool?.length || 0;
+  const pool = n
+    ? `<button type="button" class="pool" data-relic="${r.id}" aria-haspopup="true">
+         <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="7" cy="6" r="3"/><circle cx="14" cy="7" r="2.4"/><path d="M1.5 17c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5z"/><path d="M13 17c0-2-.6-3.6-1.6-4.6.8-.5 1.7-.8 2.6-.8 2.6 0 4.5 1.9 4.5 5.4z"/></svg>
+         в пуле ${n} ${plural(n, "героя", "героев", "героев")}</button>`
+    : "";
+  const abilHtml = ({ name, description, passive, cooldown: cd, mana }) => {
+    const tags = [`<span class="note">${passive ? "пассивная" : "активная"}</span>`];
+    if (cd) tags.push(`<span class="tag cd" title="Перезарядка">⟳ ${cd} с</span>`);
+    if (mana != null) tags.push(`<span class="tag mana" title="Затраты маны">◆ ${mana}</span>`);
+    return `<p><b class="${passive ? "pass" : ""}">${esc(name)}</b> ${tags.join(" ")}<br>${esc(description)}</p>`;
+  };
+  const notes = r.notes ? `<ul class="notes">${r.notes.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : "";
+  const abil = r.abilities.length || notes
+    ? r.abilities.map(abilHtml).join("") + notes
+    : '<span class="note">Только характеристики</span>';
+  const stats = r.stats.length ? statsHtml(r.stats) : '<span class="note">Нет данных</span>';
+  const upg = r.into ? comp(r.into, false) : '<span class="note">—</span>';
+  const cost = r.cost != null
+    ? `<span class="gold">${fmt(r.cost)}<small>всего золота</small>${r.listed ? `<small class="listed">в магазине: ${fmt(r.listed)}</small>` : ""}</span>`
+    : '<span class="note">нет данных</span>';
+  return `<tr>
+    <td><div class="item"><img src="${r.iconUrl || img(r.id)}" alt="${esc(nameOf(r))}" loading="lazy">
+      <div><div class="name">${esc(nameOf(r))}</div><span class="badge ${tClass}">${tLabel}</span>
+      ${pool}${r.meta ? `<div class="meta">${esc(r.meta)}</div>` : ""}</div></div></td>
+    <td><div class="recipe">${routes}</div></td>
+    <td>${cost}</td>
+    <td>${stats}</td>
+    <td class="abil">${abil}</td>
+    <td class="upg">${upg}</td>
+  </tr>`;
+}
+
+// Search haystack: name, components, stats, abilities
+const buildHaystack = r => [
+  nameOf(r), ...r.routes.flat().map(c => itemName(c.replace("x2:", ""))), ...r.stats,
+  ...r.abilities.map(a => a.name + " " + a.description), ...(r.notes || []), r.meta || "", r.into ? itemName(r.into) : "",
+].join(" ").toLowerCase();
+
+const $q = document.getElementById("q");
+const $rows = document.getElementById("rows");
+const $count = document.getElementById("count");
+let filter = "all";
+
+function render() {
+  if (typeof hideTip === "function") hideTip();
+  const q = $q.value.trim().toLowerCase();
+  const list = RELICS.filter(r => (filter === "all" || r.type === filter) && (!q || r.hay.includes(q)));
+  $rows.innerHTML = list.length ? list.map(row).join("") : '<tr><td colspan="6" class="empty">Ничего не найдено</td></tr>';
+  $count.textContent = `Показано: ${list.length} из ${RELICS.length}`;
+}
+
+document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+  filter = b.dataset.f;
+  document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === b));
+  render();
+}));
+$q.addEventListener("input", render);
+$rows.addEventListener("click", e => {
+  const c = e.target.closest("button.comp");
+  if (!c) return;
+  $q.value = c.dataset.search;
+  filter = "all";
+  document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x.dataset.f === "all"));
+  render();
+  window.scrollTo({ top: document.querySelector(".controls").offsetTop, behavior: "smooth" });
+});
+
+// Hero pool tooltip (one fixed element, so the scrollable table does not clip it)
+const $tip = document.getElementById("tip");
+let tipFor = null;
+
+const TIP_TWO_COLUMNS_FROM = 10; // heroes count at which the tooltip switches to two columns
+
+function tipHtml(relic) {
+  const list = relic.pool;
+  const title = `<h4>${esc(nameOf(relic))}: ${list.length} ${plural(list.length, "герой", "героя", "героев")}</h4>`;
+  // Long lists go into two columns, filled top to bottom
+  const two = list.length >= TIP_TWO_COLUMNS_FROM;
+  const style = two ? ` style="grid-template-rows: repeat(${Math.ceil(list.length / 2)}, auto)"` : "";
+  return title + `<div class="heroes${two ? " two" : ""}"${style}>${list.map(h =>
+    `<div class="hero"><img src="${HERO_CDN}/${h}.png" alt="" loading="lazy">${esc(HEROES[h])}</div>`).join("")}</div>`;
+}
+
+function showTip(btn) {
+  const relic = RELICS.find(r => r.id === btn.dataset.relic);
+  if (!relic) return;
+  if (tipFor && tipFor !== btn) tipFor.classList.remove("open");
+  tipFor = btn;
+  btn.classList.add("open");
+  $tip.innerHTML = tipHtml(relic);
+  $tip.classList.add("show");
+  const b = btn.getBoundingClientRect();
+  const t = $tip.getBoundingClientRect();
+  let left = Math.min(Math.max(8, b.left), window.innerWidth - t.width - 8);
+  let top = b.bottom + 6;
+  if (top + t.height > window.innerHeight - 8) top = Math.max(8, b.top - t.height - 6);
+  $tip.style.left = left + "px";
+  $tip.style.top = top + "px";
+}
+
+function hideTip() {
+  if (tipFor) tipFor.classList.remove("open");
+  tipFor = null;
+  $tip.classList.remove("show");
+}
+
+$rows.addEventListener("mouseover", e => { const b = e.target.closest(".pool"); if (b && b !== tipFor) showTip(b); });
+$rows.addEventListener("mouseout", e => {
+  const b = e.target.closest(".pool");
+  if (b && !b.contains(e.relatedTarget)) hideTip();
+});
+$rows.addEventListener("focusin", e => { const b = e.target.closest(".pool"); if (b) showTip(b); });
+$rows.addEventListener("focusout", e => { if (e.target.closest(".pool")) hideTip(); });
+// Tap support on touch screens: tap opens, tap elsewhere closes
+document.addEventListener("click", e => {
+  const b = e.target.closest(".pool");
+  if (b) showTip(b);
+  else if (!e.target.closest("#tip")) hideTip();
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") hideTip(); });
+window.addEventListener("scroll", hideTip, { passive: true });
+document.querySelector(".table-wrap").addEventListener("scroll", hideTip, { passive: true });
+
+fetch("data.json")
+  .then(res => { if (!res.ok) throw new Error(res.status); return res.json(); })
+  .then(data => {
+    ITEMS = data.items;
+    HEROES = data.heroes;
+    RELICS = data.relics;
+    RELICS.forEach(r => { r.hay = buildHaystack(r); });
+    render();
+  })
+  .catch(err => {
+    $rows.innerHTML = `<tr><td colspan="6" class="empty">Не удалось загрузить data.json (${esc(err.message)}).
+      Откройте страницу через веб-сервер, например <code>npx serve</code>, а не как файл.</td></tr>`;
+  });
+</script>
+</body>
+</html>

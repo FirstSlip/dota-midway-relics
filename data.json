@@ -1,0 +1,918 @@
+{
+  "_readme": {
+    "source": "midwaymadness.org (patch 7.42a); Grove Bow, Imp Claw and Vampire Fangs stats: teamsmurf.com",
+    "items": "Valve item id -> name and shop cost. Icons: cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/<id>.png",
+    "heroes": "Valve hero id -> display name. Icons: .../dota_react/heroes/<id>.png",
+    "relics": "type: final | part | hidden. routes: component ids, \"x2:\" prefix = two copies. scroll: recipe gold (0 = none, null = unknown). cost: recipe total; listed: shop price when different. pool: heroes that can get the relic."
+  },
+  "items": {
+    "ballista": { "name": "Ballista" },
+    "demonicon": { "name": "Book of the Dead" },
+    "elven_tunic": { "name": "Elven Tunic" },
+    "force_boots": { "name": "Force Boots" },
+    "giants_ring": { "name": "Giant's Ring" },
+    "havoc_hammer": { "name": "Havoc Hammer" },
+    "angels_demise": { "name": "Khanda" },
+    "minotaur_horn": { "name": "Minotaur Horn" },
+    "paladin_sword": { "name": "Paladin Sword" },
+    "penta_edged_sword": { "name": "Penta-Edged Sword" },
+    "princes_knife": { "name": "Prince's Knife" },
+    "slippers_of_the_abyss": { "name": "Slippers of the Abyss" },
+    "spell_prism": { "name": "Spell Prism" },
+    "spy_gadget": { "name": "Telescope" },
+    "timeless_relic": { "name": "Timeless Relic" },
+    "treads_of_ermacor": { "name": "Treads of Ermacor" },
+    "trickster_cloak": { "name": "Trickster Cloak" },
+    "trident": { "name": "Trident" },
+    "wand_of_the_brine": { "name": "Wand of the Brine" },
+    "watchers_gaze": { "name": "Watcher's Gaze" },
+    "vambrace": { "name": "Vambrace", "cost": 2000 },
+    "enchanted_quiver": { "name": "Enchanted Quiver", "cost": 2700 },
+    "mysterious_hat": { "name": "Fairy's Trinket", "cost": 850 },
+    "keen_optic": { "name": "Keen Optic", "cost": 600 },
+    "pelt_of_the_old_wolf": { "name": "Pelt of the Old Wolf", "cost": 1700 },
+    "quickening_charm": { "name": "Quickening Charm", "cost": 2000 },
+    "grove_bow": { "name": "Grove Bow" },
+    "imp_claw": { "name": "Imp Claw" },
+    "broom_handle": { "name": "Broom Handle", "cost": 600 },
+    "vampire_fangs": { "name": "Vampire Fangs", "cost": 1850 },
+    "dragon_lance": { "name": "Dragon Lance", "cost": 2000 },
+    "necronomicon_3": { "name": "Necronomicon (ур. 3)", "cost": 5200 },
+    "dagon_5": { "name": "Dagon (ур. 5)", "cost": 7400 },
+    "hyperstone": { "name": "Hyperstone", "cost": 2000 },
+    "talisman_of_evasion": { "name": "Talisman of Evasion", "cost": 1300 },
+    "boots": { "name": "Boots of Speed", "cost": 500 },
+    "force_staff": { "name": "Force Staff", "cost": 2200 },
+    "aether_lens": { "name": "Aether Lens", "cost": 2100 },
+    "ring_of_health": { "name": "Ring of Health", "cost": 700 },
+    "reaver": { "name": "Reaver", "cost": 2800 },
+    "ogre_axe": { "name": "Ogre Axe", "cost": 1000 },
+    "chasm_stone": { "name": "Chasm Stone", "cost": 900 },
+    "mithril_hammer": { "name": "Mithril Hammer", "cost": 1600 },
+    "phylactery": { "name": "Phylactery", "cost": 2600 },
+    "lesser_crit": { "name": "Crystalys", "cost": 2000 },
+    "sange": { "name": "Sange", "cost": 2000 },
+    "vanguard": { "name": "Vanguard", "cost": 1700 },
+    "wind_lace": { "name": "Wind Lace", "cost": 225 },
+    "broadsword": { "name": "Broadsword", "cost": 1000 },
+    "relic": { "name": "Sacred Relic", "cost": 3400 },
+    "falcon_blade": { "name": "Falcon Blade", "cost": 1125 },
+    "mage_slayer": { "name": "Mage Slayer", "cost": 3100 },
+    "phase_boots": { "name": "Phase Boots", "cost": 1450 },
+    "mask_of_madness": { "name": "Mask of Madness", "cost": 1800 },
+    "ultimate_orb": { "name": "Ultimate Orb", "cost": 2800 },
+    "mystic_staff": { "name": "Mystic Staff", "cost": 2800 },
+    "power_treads": { "name": "Power Treads", "cost": 1400 },
+    "solar_crest": { "name": "Solar Crest", "cost": 2575 },
+    "glimmer_cape": { "name": "Glimmer Cape", "cost": 2150 },
+    "kaya": { "name": "Kaya", "cost": 2000 },
+    "yasha": { "name": "Yasha", "cost": 2000 },
+    "kaya_and_sange": { "name": "Kaya and Sange", "cost": 4000 },
+    "sange_and_yasha": { "name": "Sange and Yasha", "cost": 4000 },
+    "yasha_and_kaya": { "name": "Yasha and Kaya", "cost": 4000 },
+    "desolator": { "name": "Desolator", "cost": 3500 },
+    "helm_of_iron_will": { "name": "Helm of Iron Will", "cost": 975 },
+    "bracer": { "name": "Bracer", "cost": 505 },
+    "null_talisman": { "name": "Null Talisman", "cost": 505 },
+    "wraith_band": { "name": "Wraith Band", "cost": 505 },
+    "staff_of_wizardry": { "name": "Staff of Wizardry", "cost": 1000 },
+    "fluffy_hat": { "name": "Fluffy Hat", "cost": 250 },
+    "mantle": { "name": "Mantle of Intelligence", "cost": 140 },
+    "sobi_mask": { "name": "Sage's Mask", "cost": 175 },
+    "ring_of_protection": { "name": "Ring of Protection", "cost": 175 },
+    "pers": { "name": "Perseverance", "cost": 1400 },
+    "blitz_knuckles": { "name": "Blitz Knuckles" },
+    "boots_of_elves": { "name": "Band of Elvenskin", "cost": 450 },
+    "claymore": { "name": "Claymore", "cost": 1350 },
+    "blades_of_attack": { "name": "Blades of Attack", "cost": 450 },
+    "quelling_blade": { "name": "Quelling Blade", "cost": 100 },
+    "lifesteal": { "name": "Morbid Mask", "cost": 900 },
+    "voodoo_mask": { "name": "Voodoo Mask", "cost": 650 }
+  },
+  "heroes": {
+    "crystal_maiden": "Crystal Maiden",
+    "dark_seer": "Dark Seer",
+    "gyrocopter": "Gyrocopter",
+    "hoodwink": "Hoodwink",
+    "kunkka": "Kunkka",
+    "legion_commander": "Legion Commander",
+    "lina": "Lina",
+    "shredder": "Timbersaw",
+    "axe": "Axe",
+    "kez": "Kez",
+    "largo": "Largo",
+    "marci": "Marci",
+    "mirana": "Mirana",
+    "muerta": "Muerta",
+    "snapfire": "Snapfire",
+    "sniper": "Sniper",
+    "techies": "Techies",
+    "troll_warlord": "Troll Warlord",
+    "venomancer": "Venomancer",
+    "void_spirit": "Void Spirit",
+    "arc_warden": "Arc Warden",
+    "dazzle": "Dazzle",
+    "invoker": "Invoker",
+    "keeper_of_the_light": "Keeper of the Light",
+    "mars": "Mars",
+    "oracle": "Oracle",
+    "spirit_breaker": "Spirit Breaker",
+    "ursa": "Ursa",
+    "windrunner": "Windranger"
+  },
+  "relics": [
+    {
+      "id": "ballista",
+      "type": "final",
+      "cost": 6500,
+      "routes": [["enchanted_quiver", "dragon_lance"]],
+      "scroll": 1800,
+      "stats": ["+15 к урону", "+15 к ловкости", "+10 к силе", "+10 к интеллекту", "+400 к дальности атаки (только дальний бой)"],
+      "abilities": [
+        {
+          "name": "Certain Strike",
+          "description": "Усиливает следующую атаку: +250 магического урона и True Strike (не промахивается). Дальнобойные герои получают +350 к дальности этой атаки.",
+          "passive": true,
+          "cooldown": 4
+        },
+        {
+          "name": "Siege Shot",
+          "description": "Атаки отбрасывают цель на 50 единиц и наносят 65 магического урона.",
+          "passive": true
+        }
+      ],
+      "pool": ["arc_warden", "gyrocopter", "hoodwink", "invoker", "lina", "mirana", "muerta", "snapfire", "sniper", "troll_warlord", "venomancer", "windrunner"]
+    },
+    {
+      "id": "demonicon",
+      "type": "final",
+      "cost": 6450,
+      "routes": [["necronomicon_3"]],
+      "scroll": 1250,
+      "stats": ["+35 к силе", "+45 к интеллекту"],
+      "abilities": [
+        {
+          "name": "Greater Demonic Summoning",
+          "description": "Призывает 2 демонических воинов и 2 демонических лучников на 65 сек. Воин сжигает ману каждым ударом и наносит магический урон своему убийце. У лучника есть развеивание с замедлением и пассивная аура скорости передвижения.",
+          "passive": false,
+          "cooldown": 30,
+          "mana": 150
+        }
+      ],
+      "notes": [
+        "Демонический воин: 1600 здоровья, 4 брони, 40% сопротивления магии, 380 скорости, 134 урона, сжигает 50 маны за удар, при смерти наносит 800 урона.",
+        "Демонический лучник: 1300 здоровья, 4 брони, 40% сопротивления магии, 425 скорости, 131 урона, развеивание с замедлением (перезарядка 15 сек.), аура +9% к скорости передвижения."
+      ],
+      "pool": [
+        "arc_warden",
+        "crystal_maiden",
+        "dark_seer",
+        "dazzle",
+        "hoodwink",
+        "invoker",
+        "keeper_of_the_light",
+        "largo",
+        "lina",
+        "muerta",
+        "oracle",
+        "shredder",
+        "snapfire",
+        "techies",
+        "venomancer",
+        "void_spirit"
+      ]
+    },
+    {
+      "id": "devils_will",
+      "name": "Devil's Will",
+      "iconUrl": "img/devils_will.png",
+      "type": "final",
+      "cost": 8500,
+      "routes": [["dagon_5"]],
+      "scroll": 1100,
+      "stats": ["+11 ко всем атрибутам", "+250 к здоровью", "+475 к мане", "+210 к дальности применения"],
+      "abilities": [
+        {
+          "name": "Energy Burst",
+          "description": "Наносит 900 базового магического урона одному врагу.",
+          "passive": false,
+          "cooldown": 12,
+          "mana": 220
+        },
+        {
+          "name": "Profane Power",
+          "description": "Добивание Капитанов с помощью Energy Burst навсегда улучшает предмет: +100 к урону и +30 к дальности за уровень. Первое улучшение требует 1 Капитана, каждое следующее на одного больше, чем предыдущее.",
+          "passive": true
+        }
+      ],
+      "notes": ["Бонусы к дальности применения от Aether Lens, Dagon и Devil's Will не складываются."],
+      "pool": ["crystal_maiden", "invoker", "keeper_of_the_light", "lina", "oracle", "shredder", "techies", "void_spirit"]
+    },
+    {
+      "id": "elven_tunic",
+      "type": "final",
+      "cost": 5500,
+      "routes": [["pelt_of_the_old_wolf", "hyperstone", "talisman_of_evasion"]],
+      "scroll": 500,
+      "stats": ["+6 к броне", "+30 к скорости передвижения", "+30% к уклонению", "+60 к скорости атаки"],
+      "abilities": [],
+      "pool": ["axe", "gyrocopter", "kez", "legion_commander", "lina", "marci", "mars", "mirana", "sniper", "spirit_breaker", "troll_warlord", "ursa", "void_spirit"]
+    },
+    {
+      "id": "force_boots",
+      "type": "final",
+      "cost": 4800,
+      "routes": [["boots", "force_staff", "aether_lens"]],
+      "scroll": 0,
+      "stats": ["+115 к скорости передвижения", "+30 к восстановлению здоровья", "+175 к здоровью", "+10 к интеллекту", "+300 к мане", "+2.5 к восстановлению маны"],
+      "abilities": [
+        {
+          "name": "Force",
+          "description": "Толкает цель на 750 единиц в направлении её взгляда. На союзнике снимает отрицательные эффекты.",
+          "passive": false,
+          "cooldown": 8,
+          "mana": 75
+        },
+        {
+          "name": "Aether",
+          "description": "+200 к дальности применения способностей и предметов.",
+          "passive": true
+        }
+      ],
+      "pool": [
+        "arc_warden",
+        "crystal_maiden",
+        "dark_seer",
+        "dazzle",
+        "hoodwink",
+        "invoker",
+        "keeper_of_the_light",
+        "largo",
+        "lina",
+        "mirana",
+        "oracle",
+        "shredder",
+        "snapfire",
+        "techies",
+        "venomancer"
+      ]
+    },
+    {
+      "id": "giants_ring",
+      "type": "final",
+      "cost": 5700,
+      "routes": [["ring_of_health", "reaver", "ogre_axe"]],
+      "scroll": 1200,
+      "stats": ["+40 к силе", "+5 к восстановлению здоровья"],
+      "abilities": [
+        {
+          "name": "Giant's Foot",
+          "description": "Герой увеличивается и может ходить по существам. Врагам под собой каждую секунду наносит магический урон, равный 100% своей силы.",
+          "passive": true
+        }
+      ],
+      "pool": [
+        "axe",
+        "dark_seer",
+        "kunkka",
+        "largo",
+        "legion_commander",
+        "marci",
+        "mars",
+        "shredder",
+        "snapfire",
+        "spirit_breaker",
+        "techies",
+        "troll_warlord",
+        "ursa",
+        "venomancer"
+      ]
+    },
+    {
+      "id": "havoc_hammer",
+      "type": "final",
+      "cost": 5300,
+      "routes": [["reaver", "chasm_stone", "mithril_hammer"]],
+      "scroll": 0,
+      "stats": ["+35 к урону", "+35 к силе", "+60 к радиусу действия"],
+      "abilities": [
+        {
+          "name": "Havoc",
+          "description": "Притягивает врагов в радиусе 400, замедляет их на 55% на 3 сек. и наносит 195 + 1.65× силы магического урона.",
+          "passive": false,
+          "cooldown": 10,
+          "mana": 0
+        }
+      ],
+      "pool": ["axe", "dark_seer", "kunkka", "largo", "legion_commander", "mars", "shredder", "snapfire", "spirit_breaker", "techies"]
+    },
+    {
+      "id": "angels_demise",
+      "type": "final",
+      "cost": 4600,
+      "routes": [["phylactery", "lesser_crit"]],
+      "scroll": 0,
+      "stats": ["+6 ко всем атрибутам", "+5.5 к восстановлению здоровья", "+2.25 к восстановлению маны", "+32 к урону"],
+      "abilities": [
+        {
+          "name": "Empower Spell",
+          "description": "Наносящие урон одиночные способности дополнительно наносят 150 + 60% урона от атаки магическим уроном. Часть от атаки с шансом 30% наносит критический урон 200%.",
+          "passive": true,
+          "cooldown": 8
+        }
+      ],
+      "pool": ["arc_warden", "hoodwink", "largo", "lina", "oracle", "sniper"]
+    },
+    {
+      "id": "minotaur_horn",
+      "type": "final",
+      "cost": 3925,
+      "meta": "только ближний бой",
+      "routes": [["sange", "vanguard", "wind_lace"]],
+      "scroll": 0,
+      "stats": ["+20 к силе", "+25% к сопротивлению замедлению", "+350 к здоровью", "+6 к восстановлению здоровья", "+25 к скорости передвижения"],
+      "abilities": [
+        {
+          "name": "Stampede",
+          "description": "Рывок к врагу с +900 к скорости передвижения, по прибытии оглушает его на 1.5 сек. Враги на пути отбрасываются и получают магический урон, равный 25% скорости героя. Во время рывка и 3 сек. после него герой невосприимчив к отрицательным эффектам.",
+          "passive": false,
+          "cooldown": 16,
+          "mana": 0
+        }
+      ],
+      "pool": ["axe", "dark_seer", "kunkka", "legion_commander", "marci", "mars", "shredder", "spirit_breaker"]
+    },
+    {
+      "id": "paladin_sword",
+      "type": "final",
+      "cost": 4850,
+      "listed": 4950,
+      "routes": [["sange", "vampire_fangs"]],
+      "scroll": 1000,
+      "stats": ["+45 к урону", "+20 к силе", "+30% к сопротивлению замедлению", "+15% к восстановлению здоровья", "+20% к вампиризму", "+10% к вампиризму от способностей"],
+      "abilities": [],
+      "pool": [
+        "arc_warden",
+        "axe",
+        "crystal_maiden",
+        "dark_seer",
+        "gyrocopter",
+        "invoker",
+        "keeper_of_the_light",
+        "kez",
+        "kunkka",
+        "largo",
+        "legion_commander",
+        "lina",
+        "marci",
+        "mars",
+        "mirana",
+        "muerta",
+        "oracle",
+        "shredder",
+        "snapfire",
+        "sniper",
+        "spirit_breaker",
+        "troll_warlord",
+        "ursa",
+        "venomancer",
+        "void_spirit",
+        "windrunner"
+      ]
+    },
+    {
+      "id": "penta_edged_sword",
+      "type": "final",
+      "cost": 6500,
+      "meta": "только ближний бой",
+      "routes": [["broom_handle", "broadsword", "relic"]],
+      "scroll": 1500,
+      "stats": ["+87 к урону", "+7 к броне", "+100 к дальности атаки (только ближний бой)"],
+      "abilities": [
+        {
+          "name": "Maiming Strike",
+          "description": "Усиливает следующую атаку: критический урон 185% и замедление цели на 40% скорости передвижения и 60 скорости атаки на 3 сек.",
+          "passive": true,
+          "cooldown": 5
+        }
+      ],
+      "pool": ["axe", "kez", "kunkka", "legion_commander", "marci", "mars", "troll_warlord", "ursa"]
+    },
+    {
+      "id": "princes_knife",
+      "type": "final",
+      "cost": 4975,
+      "listed": 4700,
+      "routes": [["falcon_blade", "mage_slayer"]],
+      "scroll": 750,
+      "stats": ["+200 к здоровью", "+18% к сопротивлению магии", "+5.5 к восстановлению здоровья", "+4.3 к восстановлению маны", "+26 к урону"],
+      "abilities": [
+        {
+          "name": "Hex",
+          "description": "Следующая атака превращает цель в животное на 1.5 сек. Если атака задевает сразу нескольких врагов (через способность или несколько атак), превращаются все. Враги, невосприимчивые к контролю, вместо этого получают 200 магического урона.",
+          "passive": true,
+          "cooldown": 10
+        },
+        {
+          "name": "Mage Slayer",
+          "description": "Атаки поджигают врага: 35 магического урона в секунду в течение 3 сек.",
+          "passive": true
+        }
+      ],
+      "pool": ["arc_warden", "gyrocopter", "hoodwink", "kez", "marci", "muerta", "spirit_breaker", "void_spirit", "windrunner"]
+    },
+    {
+      "id": "slippers_of_the_abyss",
+      "type": "final",
+      "cost": 5700,
+      "listed": 5800,
+      "routes": [["phase_boots", "mask_of_madness", "talisman_of_evasion"]],
+      "scroll": 1150,
+      "stats": ["+65 к скорости передвижения", "+50 к урону (ближний бой)", "+25 к урону (дальний бой)", "+6 к броне", "+25% к вампиризму", "+20% к уклонению"],
+      "abilities": [
+        {
+          "name": "Aqueous Rush",
+          "description": "На 4 сек. герой проходит сквозь существ и получает +30% к скорости передвижения, +110 к скорости атаки и +30% к сопротивлению замедлению. Дальнобойные вместо этого получают +15% к скорости передвижения и +15% к сопротивлению замедлению.",
+          "passive": false,
+          "cooldown": 8,
+          "mana": 20
+        }
+      ],
+      "pool": [
+        "gyrocopter",
+        "kez",
+        "kunkka",
+        "legion_commander",
+        "lina",
+        "marci",
+        "mirana",
+        "muerta",
+        "snapfire",
+        "sniper",
+        "spirit_breaker",
+        "troll_warlord",
+        "ursa",
+        "venomancer",
+        "void_spirit",
+        "windrunner"
+      ]
+    },
+    {
+      "id": "spell_prism",
+      "type": "final",
+      "cost": 5400,
+      "meta": "есть у всех героев",
+      "routes": [["quickening_charm", "ultimate_orb"]],
+      "scroll": 600,
+      "stats": ["+15 ко всем атрибутам", "−20% к перезарядке", "+8 к восстановлению здоровья", "+4 к восстановлению маны"],
+      "abilities": [
+        {
+          "name": "Cooldown Reduction",
+          "description": "Перезарядка способностей и предметов уменьшается на 20%. Складывается с Octarine Core.",
+          "passive": true
+        }
+      ],
+      "pool": [
+        "arc_warden",
+        "axe",
+        "crystal_maiden",
+        "dark_seer",
+        "dazzle",
+        "gyrocopter",
+        "hoodwink",
+        "invoker",
+        "keeper_of_the_light",
+        "kez",
+        "kunkka",
+        "largo",
+        "legion_commander",
+        "lina",
+        "marci",
+        "mars",
+        "mirana",
+        "muerta",
+        "oracle",
+        "shredder",
+        "snapfire",
+        "sniper",
+        "spirit_breaker",
+        "techies",
+        "troll_warlord",
+        "ursa",
+        "venomancer",
+        "void_spirit",
+        "windrunner"
+      ]
+    },
+    {
+      "id": "spy_gadget",
+      "type": "final",
+      "cost": 5500,
+      "listed": 5675,
+      "routes": [["keen_optic", "aether_lens", "ultimate_orb"]],
+      "scroll": 0,
+      "stats": [
+        "+325 к мане",
+        "+4 к восстановлению маны",
+        "+20 к интеллекту",
+        "+15 к ловкости",
+        "+15 к силе",
+        "+150 к дальности применения",
+        "+150 к дальности атаки от ауры (только дальний бой)",
+        "+150 к дальности применения от ауры"
+      ],
+      "abilities": [
+        {
+          "name": "Prescient Aura",
+          "description": "Союзники в радиусе 1200 получают +150 к дальности применения, дальнобойные ещё +150 к дальности атаки.",
+          "passive": true
+        }
+      ],
+      "pool": ["crystal_maiden", "dazzle", "hoodwink", "invoker", "keeper_of_the_light", "largo", "lina", "muerta", "oracle", "snapfire", "sniper", "techies", "venomancer"]
+    },
+    {
+      "id": "timeless_relic",
+      "type": "final",
+      "cost": 4650,
+      "routes": [["mysterious_hat", "mystic_staff"]],
+      "scroll": 1000,
+      "stats": ["+225 к здоровью", "+35 к интеллекту", "+15% к усилению способностей", "+15% к длительности отрицательных эффектов", "−5% к затратам маны"],
+      "abilities": [],
+      "pool": [
+        "arc_warden",
+        "axe",
+        "crystal_maiden",
+        "dark_seer",
+        "dazzle",
+        "gyrocopter",
+        "hoodwink",
+        "invoker",
+        "keeper_of_the_light",
+        "kunkka",
+        "largo",
+        "lina",
+        "mars",
+        "mirana",
+        "muerta",
+        "oracle",
+        "shredder",
+        "snapfire",
+        "sniper",
+        "spirit_breaker",
+        "techies",
+        "venomancer",
+        "void_spirit"
+      ]
+    },
+    {
+      "id": "treads_of_ermacor",
+      "type": "final",
+      "cost": 5400,
+      "routes": [["power_treads", "vambrace"]],
+      "scroll": 2000,
+      "stats": ["+70 к скорости передвижения", "+30 к скорости атаки", "+12 ко всем атрибутам", "+30 к выбранному атрибуту"],
+      "abilities": [
+        {
+          "name": "Switch Attribute",
+          "description": "Переключает +30 между силой, ловкостью и интеллектом, остальные атрибуты получают +12. Сила: +275 к здоровью и +5 к его восстановлению. Ловкость: +8 к броне и +40 к скорости атаки. Интеллект: +12% к максимальной мане и +5 к её восстановлению. Скорость передвижения от нескольких пар сапог не складывается.",
+          "passive": false,
+          "mana": 0
+        }
+      ],
+      "pool": [
+        "arc_warden",
+        "axe",
+        "gyrocopter",
+        "hoodwink",
+        "invoker",
+        "kez",
+        "kunkka",
+        "legion_commander",
+        "lina",
+        "marci",
+        "mars",
+        "mirana",
+        "muerta",
+        "snapfire",
+        "sniper",
+        "troll_warlord",
+        "ursa",
+        "void_spirit",
+        "windrunner"
+      ]
+    },
+    {
+      "id": "trickster_cloak",
+      "type": "final",
+      "cost": 5925,
+      "routes": [["solar_crest", "glimmer_cape"]],
+      "scroll": 1200,
+      "stats": ["+10 к броне", "+35 к скорости передвижения", "+25% к сопротивлению магии", "+225 к здоровью", "+225 к мане"],
+      "abilities": [
+        {
+          "name": "Glimmering Crest",
+          "description": "Союзник и сам герой получают +5.5 к броне, +60 к скорости атаки, +25% к скорости передвижения и барьер, поглощающий до 550 урона любого типа, на 7 сек. Через 0.5 сек. оба становятся невидимыми и получают +20 к скорости, пока их не видят. Можно применять во время поддержания способности.",
+          "passive": false,
+          "cooldown": 16,
+          "mana": 150
+        }
+      ],
+      "pool": [
+        "crystal_maiden",
+        "dark_seer",
+        "dazzle",
+        "hoodwink",
+        "keeper_of_the_light",
+        "largo",
+        "mirana",
+        "oracle",
+        "shredder",
+        "snapfire",
+        "spirit_breaker",
+        "techies",
+        "venomancer",
+        "windrunner"
+      ]
+    },
+    {
+      "id": "trident",
+      "type": "final",
+      "cost": 7000,
+      "meta": "не считается в достижении",
+      "routes": [["kaya", "sange", "yasha"], ["kaya_and_sange", "yasha"], ["sange_and_yasha", "kaya"], ["yasha_and_kaya", "sange"]],
+      "scroll": 1000,
+      "stats": [
+        "+30 ко всем атрибутам",
+        "+30 к урону",
+        "+30% к сопротивлению эффектам",
+        "+30% к сопротивлению замедлению",
+        "+30% к восстановлению здоровья",
+        "+30 к скорости атаки",
+        "+15% к скорости передвижения",
+        "+15% к усилению способностей",
+        "+30% к усилению восстановления маны",
+        "+30% к скорости применения"
+      ],
+      "abilities": [],
+      "pool": ["arc_warden", "invoker", "keeper_of_the_light", "kez", "mirana", "oracle", "spirit_breaker", "techies", "venomancer", "void_spirit", "windrunner"]
+    },
+    {
+      "id": "wand_of_the_brine",
+      "type": "final",
+      "cost": 5400,
+      "listed": 5500,
+      "routes": [["mystic_staff", "kaya"]],
+      "scroll": 600,
+      "stats": ["+50 к интеллекту", "+10% к усилению способностей", "+20% к усилению восстановления маны"],
+      "abilities": [
+        {
+          "name": "Brinefoam",
+          "description": "Помещает союзника в защитный лечебный пузырь на 3 сек.: он неуязвим и восстанавливает 130 здоровья каждую секунду.",
+          "passive": false,
+          "cooldown": 20,
+          "mana": 150
+        }
+      ],
+      "pool": [
+        "crystal_maiden",
+        "dark_seer",
+        "dazzle",
+        "hoodwink",
+        "keeper_of_the_light",
+        "largo",
+        "lina",
+        "muerta",
+        "oracle",
+        "snapfire",
+        "techies",
+        "venomancer",
+        "void_spirit"
+      ]
+    },
+    {
+      "id": "watchers_gaze",
+      "type": "final",
+      "cost": 5975,
+      "routes": [["desolator", "helm_of_iron_will"]],
+      "scroll": 1500,
+      "stats": ["+80 к урону", "+8 к броне", "+8 к восстановлению здоровья"],
+      "abilities": [
+        {
+          "name": "Stone Gaze",
+          "description": "Враги в конусе перед героем каменеют и получают на 25% больше физического урона в течение 4 сек.",
+          "passive": false,
+          "cooldown": 45,
+          "mana": 75
+        },
+        { "name": "Corruption", "description": "Атаки снижают броню цели на 8 на 7 сек.", "passive": true },
+        {
+          "name": "Soul Stealer",
+          "description": "+2 к урону за каждого вражеского героя, погибшего под действием Corruption (максимум +35).",
+          "passive": true
+        }
+      ],
+      "notes": ["Снижение брони действует на здания.", "Corruption не складывается с другими эффектами снижения брони."],
+      "pool": ["arc_warden", "hoodwink", "kez", "kunkka", "legion_commander", "snapfire", "sniper", "troll_warlord", "ursa", "windrunner"]
+    },
+    {
+      "id": "vambrace",
+      "type": "part",
+      "cost": 2000,
+      "into": "treads_of_ermacor",
+      "routes": [["x2:bracer"], ["x2:null_talisman"], ["x2:wraith_band"]],
+      "scroll": 990,
+      "stats": ["+15 к выбранному атрибуту", "+10 ко всем атрибутам"],
+      "abilities": [
+        {
+          "name": "Switch Attributes",
+          "description": "Переключает выбранный атрибут между силой, ловкостью и интеллектом: +15 к выбранному и +10 к двум другим. Сила: +175 к здоровью и +3 к его восстановлению. Ловкость: +6 к броне и +20 к скорости атаки. Интеллект: +10% к максимальной мане и +3 к её восстановлению.",
+          "passive": false,
+          "mana": 0
+        }
+      ],
+      "pool": ["crystal_maiden", "dark_seer"]
+    },
+    {
+      "id": "enchanted_quiver",
+      "type": "part",
+      "cost": 2700,
+      "into": "ballista",
+      "routes": [["broadsword", "staff_of_wizardry"]],
+      "scroll": 700,
+      "stats": ["+16 к урону", "+12 к интеллекту", "+85 к дальности атаки (только дальний бой)"],
+      "abilities": [
+        {
+          "name": "Certain Strike",
+          "description": "Усиливает следующую атаку: +275 магического урона и True Strike (не промахивается). Дальнобойные герои получают +385 к дальности этой атаки.",
+          "passive": true,
+          "cooldown": 4
+        }
+      ],
+      "pool": ["arc_warden", "gyrocopter", "hoodwink", "invoker", "lina", "mirana", "muerta", "snapfire", "sniper", "troll_warlord", "venomancer", "windrunner"]
+    },
+    {
+      "id": "mysterious_hat",
+      "type": "part",
+      "cost": 850,
+      "into": "timeless_relic",
+      "routes": [["fluffy_hat", "mantle"]],
+      "scroll": 460,
+      "stats": ["+175 к здоровью", "+5 к интеллекту", "+5% к усилению способностей", "−5% к затратам маны"],
+      "abilities": [],
+      "pool": [
+        "arc_warden",
+        "axe",
+        "crystal_maiden",
+        "dark_seer",
+        "dazzle",
+        "gyrocopter",
+        "hoodwink",
+        "invoker",
+        "keeper_of_the_light",
+        "kunkka",
+        "largo",
+        "lina",
+        "mars",
+        "mirana",
+        "muerta",
+        "oracle",
+        "shredder",
+        "snapfire",
+        "sniper",
+        "spirit_breaker",
+        "techies",
+        "venomancer",
+        "void_spirit"
+      ]
+    },
+    {
+      "id": "keen_optic",
+      "type": "part",
+      "cost": 515,
+      "listed": 600,
+      "into": "spy_gadget",
+      "routes": [["sobi_mask", "mantle"]],
+      "scroll": 200,
+      "stats": ["+1.4 к восстановлению маны", "+5 к интеллекту", "+85 к дальности применения"],
+      "abilities": [
+        {
+          "name": "Дальность",
+          "description": "Увеличивает дальность применения направленных способностей.",
+          "passive": true
+        }
+      ],
+      "pool": ["crystal_maiden", "dazzle", "hoodwink", "invoker", "keeper_of_the_light", "largo", "lina", "muerta", "oracle", "snapfire", "sniper", "techies", "venomancer"]
+    },
+    {
+      "id": "pelt_of_the_old_wolf",
+      "type": "part",
+      "cost": 1700,
+      "into": "elven_tunic",
+      "routes": [["wind_lace", "ring_of_protection", "talisman_of_evasion"]],
+      "scroll": 0,
+      "stats": ["+4 к броне", "+25 к скорости передвижения", "+16% к уклонению"],
+      "abilities": [],
+      "pool": ["axe", "gyrocopter", "kez", "legion_commander", "lina", "marci", "mars", "mirana", "sniper", "spirit_breaker", "troll_warlord", "ursa", "void_spirit"]
+    },
+    {
+      "id": "quickening_charm",
+      "type": "part",
+      "cost": 2000,
+      "into": "spell_prism",
+      "routes": [["pers"]],
+      "scroll": 600,
+      "stats": ["−12% к перезарядке", "+7.5 к восстановлению здоровья", "+2.75 к восстановлению маны"],
+      "abilities": [
+        {
+          "name": "Cooldown Reduction",
+          "description": "Перезарядка способностей и предметов уменьшается на 12%.",
+          "passive": true
+        }
+      ],
+      "pool": [
+        "arc_warden",
+        "axe",
+        "crystal_maiden",
+        "dark_seer",
+        "dazzle",
+        "gyrocopter",
+        "hoodwink",
+        "invoker",
+        "keeper_of_the_light",
+        "kez",
+        "kunkka",
+        "largo",
+        "legion_commander",
+        "lina",
+        "marci",
+        "mars",
+        "mirana",
+        "muerta",
+        "oracle",
+        "shredder",
+        "snapfire",
+        "sniper",
+        "spirit_breaker",
+        "techies",
+        "troll_warlord",
+        "ursa",
+        "venomancer",
+        "void_spirit",
+        "windrunner"
+      ]
+    },
+    {
+      "id": "broom_handle",
+      "type": "part",
+      "cost": 600,
+      "into": "penta_edged_sword",
+      "routes": [["ring_of_protection", "quelling_blade"]],
+      "scroll": 325,
+      "stats": [],
+      "abilities": []
+    },
+    {
+      "id": "vampire_fangs",
+      "type": "part",
+      "cost": 1850,
+      "into": "paladin_sword",
+      "routes": [["lifesteal", "voodoo_mask"]],
+      "scroll": 300,
+      "stats": ["Вампиризм от атак и способностей"],
+      "abilities": []
+    },
+    {
+      "id": "grove_bow",
+      "type": "hidden",
+      "cost": null,
+      "meta": "не входит ни в один пул",
+      "routes": [["blitz_knuckles", "boots_of_elves", "sobi_mask"]],
+      "scroll": null,
+      "stats": [],
+      "abilities": [
+        {
+          "name": "Magic Resistance Reduction",
+          "description": "Атаки снижают сопротивление магии цели на 20% на 6 сек.",
+          "passive": true
+        }
+      ]
+    },
+    {
+      "id": "imp_claw",
+      "type": "hidden",
+      "cost": null,
+      "meta": "не входит ни в один пул",
+      "routes": [["claymore", "blades_of_attack"]],
+      "scroll": null,
+      "stats": ["+45 к урону"],
+      "abilities": [
+        {
+          "name": "Critical Strike",
+          "description": "Раз в 5 сек. атака наносит 185% урона.",
+          "passive": true,
+          "cooldown": 5
+        }
+      ]
+    }
+  ]
+}

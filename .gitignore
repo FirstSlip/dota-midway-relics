@@ -1,0 +1,17 @@
+# Local reference files (saved source pages)
+.local/
+
+# Vercel
+.vercel/
+
+# Node / tooling
+node_modules/
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+*.log
